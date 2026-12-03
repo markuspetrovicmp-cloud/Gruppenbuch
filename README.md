@@ -55,3 +55,7 @@ Datenmodell und Offline-/Datenschutz-Verträge sind automatisiert geprüft. Ein 
 ## Gestaltung
 
 Marker-Schrift für Titel und Klassen (20 px auf der Standard-Schriftgröße, angelehnt an die Listen-App), Systemschrift mit 16 px für Einträge. Klassenübersicht und geöffnete Klasse bilden getrennte Ansichten; mit dem oberen Einklapp-Pfeil kommst du zurück. PDF und Backup bleiben direkt erreichbar. Die Schriftdatei liegt lokal im Repository und wird offline gespeichert, Lizenz: Permanent-Marker-LICENSE.txt.
+
+## App teilen
+
+Unterhalb von PDF und Backup öffnet **App teilen** einen QR-Code. Link kopieren, System-Teilen (falls unterstützt) und QR-Code speichern sind direkt verfügbar. Der QR-Code ist als lokale Datei auch offline verfügbar. Geteilt wird ausschließlich die öffentliche App-Adresse, nie Klassen, Namen oder Einträge. Zum erstmaligen Öffnen auf dem empfangenden Gerät ist Internet nötig.
