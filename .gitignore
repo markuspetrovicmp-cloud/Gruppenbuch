@@ -1,0 +1,5 @@
+# Private exports and local runtime data never belong in the repository.
+*backup*.json
+*.pdf
+.DS_Store
+node_modules/
