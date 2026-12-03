@@ -1,6 +1,6 @@
 # Gruppenbuch.
 
-Eigenständiges, lokal gespeichertes Gruppenbuch für Unterricht und Förderung. Warmes Beige, Eukalyptus-Farbtöne, abgerundete Klassenkacheln und Serifenschrift. Ohne Konto, Firebase oder externe Daten-API.
+Eigenständiges, lokal gespeichertes Gruppenbuch für Unterricht und Förderung. Warmes Beige, Eukalyptus-Farbtöne, dunkler Kopfbereich und abgerundete Klassenkacheln und lokal mitgelieferter Permanent-Marker-Schrift. Ohne Konto, Firebase oder externe Daten-API.
 
 ## Auf GitHub Pages einschalten
 
@@ -51,3 +51,7 @@ Tests: `node --test tests/*.test.cjs`
 Syntax: `node --check app.js` (ebenso model.js, snapshots.js, school-pdf.js, sw.js).
 
 Datenmodell und Offline-/Datenschutz-Verträge sind automatisiert geprüft. Ein vollständiger Funktionstest auf echten iPhones und Android-Handys, einschließlich Download, Installation und lokaler Spracherkennung, steht noch aus. PDF-Inhalte werden lokal als Bildseiten eingebettet; Text ist im PDF nicht durchsuchbar.
+
+## Gestaltung
+
+Marker-Schrift für Titel und Klassen (20 px auf der Standard-Schriftgröße, angelehnt an die Listen-App), Systemschrift mit 16 px für Einträge. Klassenübersicht und geöffnete Klasse bilden getrennte Ansichten; mit dem oberen Einklapp-Pfeil kommst du zurück. PDF und Backup bleiben direkt erreichbar. Die Schriftdatei liegt lokal im Repository und wird offline gespeichert, Lizenz: Permanent-Marker-LICENSE.txt.
