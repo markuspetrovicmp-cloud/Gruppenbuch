@@ -59,3 +59,7 @@ Marker-Schrift für Titel und Klassen (20 px auf der Standard-Schriftgröße, an
 ## App teilen
 
 Unterhalb von PDF und Backup öffnet **App teilen** einen QR-Code. Link kopieren, System-Teilen (falls unterstützt) und QR-Code speichern sind direkt verfügbar. Der QR-Code ist als lokale Datei auch offline verfügbar. Geteilt wird ausschließlich die öffentliche App-Adresse, nie Klassen, Namen oder Einträge. Zum erstmaligen Öffnen auf dem empfangenden Gerät ist Internet nötig.
+
+## PDF-Gestaltung
+
+Der Bericht verwendet einen ruhigen A4-Satzspiegel: Titel mit Marker-Schrift, optionale Schul-/Namensangaben, dezente Wochenbänder, klare Datumsüberschriften, getrennte Dokumentationsabschnitte und Seitenzahlen. Kurze Einträge bleiben möglichst auf einer Seite; lange Notizen werden mit Datum und Fortsetzungskennzeichnung umgebrochen. Der Hintergrund bleibt weiß für sparsame Ausdrucke. Alle Inhalte entstehen weiter ausschließlich auf dem Gerät.

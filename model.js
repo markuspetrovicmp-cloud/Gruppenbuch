@@ -48,6 +48,6 @@ function importBackup(raw,current=empty()){
   if(!found)throw Error('Das Backup enthält keine Gruppenbücher aus Liste.');
   return {state:normalize(next),review,kind:'merge'};
 }
-function report(c,year){return c.entries.filter(e=>!e.dateNeedsReview&&(year==='all'||schoolYear(e.date)===Number(year))).sort((a,b)=>a.date.localeCompare(b.date)||a.createdAt-b.createdAt).map(e=>({heading:displayDate(e.date)+' · KW '+weekInfo(e.date).number,lines:[...(e.integrative?['Integrativ in der Klasse']:e.children.length?['Kinder:',...e.children.map(n=>'• '+n)]:['Keine Kinder eingetragen']),...(e.notes?['Notiz: '+e.notes]:[])]}));}
+function report(c,year){return c.entries.filter(e=>!e.dateNeedsReview&&(year==='all'||schoolYear(e.date)===Number(year))).sort((a,b)=>a.date.localeCompare(b.date)||a.createdAt-b.createdAt).map(e=>({weekKey:weekKey(e.date),weekLabel:weekInfo(e.date).label,weekRange:weekInfo(e.date).range,dateLabel:displayDate(e.date),modeLabel:e.integrative?'Integrativ in der Klasse':'Förderung in der Gruppe',heading:displayDate(e.date)+' · KW '+weekInfo(e.date).number,lines:[...(e.integrative?['Integrativ in der Klasse']:e.children.length?['Kinder:',...e.children.map(n=>'• '+n)]:['Keine Kinder eingetragen']),...(e.notes?['Notiz: '+e.notes]:[])]}));}
 return {VERSION,PALETTE,text,uid,clone,dateKey,validDate,weekKey,weekInfo,displayDate,schoolYear,names,empty,normalize,createClass,saveEntry,deleteEntry,deleteClass,backup,importBackup,report};
 });
