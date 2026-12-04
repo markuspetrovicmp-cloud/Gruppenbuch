@@ -9,7 +9,16 @@ const clone=value=>JSON.parse(JSON.stringify(value));
 function dateKey(date=new Date()){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;}
 function validDate(value){if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const date=new Date(value+'T12:00:00Z');return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===value;}
 function weekKey(value=dateKey()){if(!validDate(value))throw Error('Ungültiges Datum');const date=new Date(value+'T12:00:00Z');date.setUTCDate(date.getUTCDate()-(date.getUTCDay()+6)%7);return date.toISOString().slice(0,10);}
-function weekInfo(value){const monday=weekKey(value),date=new Date(monday+'T12:00:00Z'),thursday=new Date(date);thursday.setUTCDate(thursday.getUTCDate()+3);const year=thursday.getUTCFullYear(),first=new Date(Date.UTC(year,0,1,12)),number=Math.ceil(((thursday-first)/86400000+1)/7),sunday=new Date(date);sunday.setUTCDate(sunday.getUTCDate()+6);const fmt=d=>d.toLocaleDateString('de-AT',{day:'2-digit',month:'2-digit',timeZone:'UTC'});return {key:monday,year,number,label:`KW ${number} · ${year}`,range:fmt(date)+'–'+fmt(sunday)};}
+function viennaSchoolWeek(value){
+  const monday=new Date(value+'T12:00:00Z');
+  if(!Number.isFinite(monday.getTime()))throw Error('Ungültiges Datum');
+  monday.setUTCDate(monday.getUTCDate()-(monday.getUTCDay()+6)%7);
+  const startOfYear=year=>{const start=new Date(Date.UTC(year,8,1,12));start.setUTCDate(1+(8-start.getUTCDay())%7);return start;};
+  let year=monday.getUTCFullYear(),start=startOfYear(year);
+  if(monday<start)start=startOfYear(--year);
+  return Math.floor((monday-start)/604800000)+1;
+}
+function weekInfo(value){const monday=weekKey(value),date=new Date(monday+'T12:00:00Z'),thursday=new Date(date);thursday.setUTCDate(thursday.getUTCDate()+3);const year=thursday.getUTCFullYear(),first=new Date(Date.UTC(year,0,1,12)),number=Math.ceil(((thursday-first)/86400000+1)/7),sunday=new Date(date);sunday.setUTCDate(sunday.getUTCDate()+6);const fmt=d=>d.toLocaleDateString('de-AT',{day:'2-digit',month:'2-digit',timeZone:'UTC'});return {key:monday,year,number,schoolWeek:viennaSchoolWeek(monday),label:`KW ${number} · ${year} · Schulwoche ${viennaSchoolWeek(monday)}`,range:fmt(date)+'–'+fmt(sunday)};}
 function displayDate(value){return validDate(value)?new Date(value+'T12:00:00Z').toLocaleDateString('de-AT',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric',timeZone:'UTC'}):'';}
 function schoolYear(value=dateKey()){if(!validDate(value))throw Error('Ungültiges Datum');return Number(value.slice(0,4))-(Number(value.slice(5,7))<9?1:0);}
 function names(value){const seen=new Set(),rows=Array.isArray(value)?value:typeof value==='string'?value.split(/\r?\n/):[];return rows.map(v=>text(v,80)).filter(v=>v&&!seen.has(v.toLocaleLowerCase('de-AT'))&&seen.add(v.toLocaleLowerCase('de-AT'))).slice(0,100);}
@@ -49,5 +58,5 @@ function importBackup(raw,current=empty()){
   return {state:normalize(next),review,kind:'merge'};
 }
 function report(c,year){return c.entries.filter(e=>!e.dateNeedsReview&&(year==='all'||schoolYear(e.date)===Number(year))).sort((a,b)=>a.date.localeCompare(b.date)||a.createdAt-b.createdAt).map(e=>({weekKey:weekKey(e.date),weekLabel:weekInfo(e.date).label,weekRange:weekInfo(e.date).range,dateLabel:displayDate(e.date),modeLabel:e.integrative?'Integrativ in der Klasse':'Förderung in der Gruppe',heading:displayDate(e.date)+' · KW '+weekInfo(e.date).number,lines:[...(e.integrative?['Integrativ in der Klasse']:e.children.length?['Kinder:',...e.children.map(n=>'• '+n)]:['Keine Kinder eingetragen']),...(e.notes?['Notiz: '+e.notes]:[])]}));}
-return {VERSION,PALETTE,text,uid,clone,dateKey,validDate,weekKey,weekInfo,displayDate,schoolYear,names,empty,normalize,createClass,saveEntry,deleteEntry,deleteClass,backup,importBackup,report};
+return {VERSION,PALETTE,text,uid,clone,dateKey,validDate,weekKey,weekInfo,viennaSchoolWeek,displayDate,schoolYear,names,empty,normalize,createClass,saveEntry,deleteEntry,deleteClass,backup,importBackup,report};
 });
