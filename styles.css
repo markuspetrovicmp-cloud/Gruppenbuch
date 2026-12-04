@@ -7,3 +7,5 @@
 .share-app{display:flex;align-items:center;justify-content:center;gap:8px;align-self:center;border:0;margin:12px 0 0;min-height:44px;font-size:.875rem;padding:8px 14px}.share-app svg{width:20px;height:20px}.app-qr{display:block;width:min(100%,290px);height:auto;margin:20px auto;background:#fff;border-radius:16px;image-rendering:pixelated}.qr-download{display:block;text-align:center;padding:12px;min-height:44px;color:var(--ink);font-weight:600}.share-app+ .local{margin-top:8px}
 
 summary>.week-label{font-family:var(--marker);font-size:1.0625rem;font-weight:400}summary>.calendar-week{font-family:system-ui,sans-serif;font-size:.875rem;font-weight:400}summary{flex-wrap:wrap}
+
+.update-check{font-size:.875rem;align-self:center;min-height:44px;margin-top:8px}

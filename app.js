@@ -53,7 +53,23 @@ $('book').onclick=e=>{const c=current();if(!c)return;if(e.target.closest('#colla
 $('share-app').onclick=shareApp;$('new-class').onclick=()=>classEditor();$('settings').onclick=settings;$('pdf').onclick=pdfEditor;$('backup').onclick=$('backup-now').onclick=()=>{try{exportBackup();}catch(e){toast(e.message);}};$('later').onclick=()=>{const next=M.clone(state);next.backupSnoozedUntil=Date.now()+DAY;try{commit(next);}catch(error){toast(error.message);}};
 window.addEventListener('storage',e=>{if(e.key!==KEY)return;if($('modal').open){warning('Die Daten wurden in einem anderen Fenster geändert. Bitte diesen Entwurf schließen und neu laden, bevor du weiterarbeitest.');loadFailed=true;return;}try{state=e.newValue?M.normalize(JSON.parse(e.newValue)):M.empty();lastStored=e.newValue;render();}catch{warning('Daten aus einem anderen Fenster konnten nicht gelesen werden.');}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpeech();else if(!current())render();});
+let updateCheckAt=0;
+function updateNotice(){if(swRegistration)$('update').hidden=!swRegistration.waiting||!navigator.serviceWorker.controller;}
+async function checkUpdates(manual=false){
+ if(!swRegistration){if(manual)toast('Die Update-Funktion wird noch vorbereitet. Bitte kurz erneut versuchen.');return;}
+ if(!manual&&Date.now()-updateCheckAt<60000)return;updateCheckAt=Date.now();
+ try{await swRegistration.update();updateNotice();if(manual)toast(swRegistration.waiting?'Update bereit. Oben auf „Jetzt laden“ tippen.':swRegistration.installing?'Update wird heruntergeladen.':'Die Suche ist abgeschlossen. Neue Updates werden oben angezeigt.');}
+ catch{if(manual)toast('Update-Suche nicht möglich. Bitte die Internetverbindung prüfen.');}
+}
+$('check-updates').onclick=()=>checkUpdates(true);
+window.addEventListener('focus',()=>checkUpdates());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdates();});
 $('reload').onclick=()=>{if($('modal').open){toast('Bitte zuerst deinen Eintrag speichern oder schließen.');return;}swRegistration?.waiting?.postMessage('ACTIVATE_UPDATE');};
-if('serviceWorker' in navigator){const hadController=!!navigator.serviceWorker.controller;let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!reloading){reloading=true;location.reload();}});navigator.serviceWorker.register('./sw.js').then(reg=>{swRegistration=reg;const ready=()=>{$('update').hidden=!reg.waiting||!navigator.serviceWorker.controller;};ready();reg.addEventListener('updatefound',()=>reg.installing?.addEventListener('statechange',ready));}).catch(()=>warning('Offline-Dateien konnten nicht geladen werden. Deine Einträge werden weiterhin lokal gespeichert.'));}
+if('serviceWorker' in navigator){const hadController=!!navigator.serviceWorker.controller;let reloading=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!reloading){if($('modal').open){toast('Update bereit. Bitte deinen Eintrag speichern und die App neu öffnen.');return;}reloading=true;location.reload();}});
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{swRegistration=reg;
+ const observe=worker=>{if(worker)worker.addEventListener('statechange',()=>{updateNotice();if(worker.state==='installed')setTimeout(updateNotice,0);});};
+ observe(reg.installing);reg.addEventListener('updatefound',()=>observe(reg.installing));updateNotice();checkUpdates();
+ }).catch(()=>warning('Offline-Dateien konnten nicht geladen werden. Deine Einträge werden weiterhin lokal gespeichert.'));}
 render();if(!loadFailed&&state.classes.length)S.save(state).catch(()=>{});
 })();
